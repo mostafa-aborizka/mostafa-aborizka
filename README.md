@@ -66,7 +66,7 @@ I focus on **learning by building**, documenting what I learn, and turning theor
 ---
 
 ## 📫 Get in Touch
-- **LinkedIn:** https://www.linkedin.com/in/mostafa-aborizka-a762392b6/
+- **LinkedIn:** https://www.linkedin.com/in/mostafa-aborizka
 - **Email:** mostafaaborizka1@gmail.com
 
 ---
