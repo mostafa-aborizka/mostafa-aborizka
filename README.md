@@ -2,7 +2,8 @@
 
 🎓 Computer Science graduate from **Mansoura University**  
 ⚙️ **Backend Developer** building REST APIs with **Node.js, Express & PostgreSQL**  
-🐧 Linux • Docker • AWS foundations
+🐧 Linux • Docker • AWS foundations  
+💼 **Open to junior backend developer roles**
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
