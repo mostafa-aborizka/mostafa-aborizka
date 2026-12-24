@@ -1,0 +1,136 @@
+{
+  "username": "mostafa-aborizka",
+  "greeting": "Hey 👨‍💻 I'm Mostafa Aborizka",
+  "heroGifUrl": "https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif",
+  "about": {
+    "name": "Mostafa Aborizka",
+    "headline": "Backend Engineer · Node.js, TypeScript, NestJS, Express, PostgreSQL & Redis.",
+    "bio": "CS graduate (Mansoura University) building concurrency-safe APIs & financial ledgers.",
+    "status": "● Open to Backend Engineering roles",
+    "meta": "Egypt (UTC+2)  ·  2 Live Deployed APIs"
+  },
+  "pillars": [
+    {
+      "tag": "01 // RUNTIME",
+      "title": "Node & NestJS",
+      "line1": "TypeScript · Express 5",
+      "line2": "REST · OpenAPI/Swagger",
+      "color": "#3fb950"
+    },
+    {
+      "tag": "02 // DATA & LOCKS",
+      "title": "PostgreSQL",
+      "line1": "Prisma 7 · Double-Entry",
+      "line2": "FOR UPDATE · Partial Idx",
+      "color": "#58a6ff"
+    },
+    {
+      "tag": "03 // ASYNC & AUTH",
+      "title": "Redis & BullMQ",
+      "line1": "Lua Scripts · Rate Limit",
+      "line2": "scrypt · JWT · HMAC",
+      "color": "#d2a8ff"
+    },
+    {
+      "tag": "04 // OPS & QA",
+      "title": "Docker & CI",
+      "line1": "Jest · Supertest E2E",
+      "line2": "GitHub Actions · Neon",
+      "color": "#ffa657"
+    }
+  ],
+  "projects": [
+    {
+      "id": "wallet",
+      "title": "wallet-ledger-api",
+      "subtitle": "Digital Wallet & Double-Entry Ledger",
+      "badge": "LIVE API",
+      "statusLine": "CI Passing · E2E Concurrency Verified",
+      "statusColor": "#3fb950",
+      "highlights": [
+        "BigInt double-entry + ordered FOR UPDATE",
+        "Atomic Stripe-style Idempotency-Key",
+        "Redis Lua auth/limits · HMAC · BullMQ"
+      ],
+      "stack": "NestJS · TS · Postgres · Redis · BullMQ",
+      "stackColor": "#58a6ff",
+      "repoUrl": "https://github.com/mostafa-aborizka/wallet-ledger-api",
+      "liveDocsUrl": "https://wallet-ledger-4aaf4.containers.snapdeploy.app/docs",
+      "sprite": "vault"
+    },
+    {
+      "id": "clinic",
+      "title": "ClinicAppointmentSystem",
+      "subtitle": "Production Clinic Scheduling REST API",
+      "badge": "LIVE API",
+      "statusLine": "Dockerized · Unit & Supertest Suite",
+      "statusColor": "#39c5cf",
+      "highlights": [
+        "4-role RBAC (patient/doctor/staff/admin)",
+        "Partial unique index blocks double-booking",
+        "Timezone-aware slots + consultation logs"
+      ],
+      "stack": "Node 24 · Express 5 · Postgres · Prisma 7",
+      "stackColor": "#ffa657",
+      "repoUrl": "https://github.com/mostafa-aborizka/ClinicAppointmentSystem",
+      "liveDocsUrl": "https://clinicappointmentsystem-4aaf4.containers.snapdeploy.app/api-docs",
+      "sprite": "clinic"
+    }
+  ],
+  "connect": [
+    {
+      "id": "linkedin",
+      "label": "↗ LinkedIn",
+      "url": "https://www.linkedin.com/in/mostafa-aborizka/",
+      "color": "#58a6ff",
+      "borderColor": "#242d3b"
+    },
+    {
+      "id": "github",
+      "label": "↗ GitHub",
+      "url": "https://github.com/mostafa-aborizka",
+      "color": "#c9d1d9",
+      "borderColor": "#242d3b"
+    },
+    {
+      "id": "email",
+      "label": "✉ mostafaaborizka1@gmail.com",
+      "url": "mailto:mostafaaborizka1@gmail.com",
+      "color": "#3fb950",
+      "borderColor": "#242d3b"
+    }
+  ],
+  "activityFallback": {
+    "totalContributions": 110,
+    "bestStreak": 4,
+    "shippedLabel": "2 Live",
+    "weeks": [
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 1, 0, 0, 0, 0],
+      [0, 1, 0, 0, 0, 0, 1],
+      [0, 0, 0, 1, 0, 1, 0],
+      [1, 0, 1, 0, 2, 0, 0],
+      [0, 1, 0, 1, 1, 0, 1],
+      [2, 1, 0, 2, 0, 1, 0],
+      [1, 0, 2, 1, 0, 2, 1],
+      [0, 1, 1, 0, 2, 1, 0],
+      [1, 2, 1, 3, 1, 0, 2],
+      [2, 3, 0, 2, 1, 2, 1],
+      [3, 2, 4, 1, 2, 3, 2],
+      [2, 1, 2, 3, 4, 1, 3],
+      [4, 3, 2, 4, 3, 2, 4],
+      [2, 3, 4, 2, 1, 3, 2]
+    ]
+  }
+}

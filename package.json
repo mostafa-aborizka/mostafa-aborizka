@@ -1,0 +1,14 @@
+{
+  "name": "mostafa-aborizka-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted retro-terminal GitHub profile README generator for mostafa-aborizka",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
