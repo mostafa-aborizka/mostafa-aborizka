@@ -1,0 +1,22 @@
+<svg viewBox="0 0 840 124" width="840" height="124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backend Strengths and Stack">
+  <rect x="1" y="1" width="838" height="122" rx="10" fill="#11161f" stroke="#242d3b" stroke-width="1.5" />
+  <line x1="210" y1="20" x2="210" y2="104" stroke="#212835" stroke-width="1" />
+  <line x1="420" y1="20" x2="420" y2="104" stroke="#212835" stroke-width="1" />
+  <line x1="630" y1="20" x2="630" y2="104" stroke="#212835" stroke-width="1" />
+  <text x="22" y="34" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#3fb950">01 // RUNTIME</text>
+  <text x="22" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f0f6fc">Node &amp; NestJS</text>
+  <text x="22" y="82" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">TypeScript · Express 5</text>
+  <text x="22" y="99" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">REST · OpenAPI/Swagger</text>
+  <text x="232" y="34" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#58a6ff">02 // DATA &amp; LOCKS</text>
+  <text x="232" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f0f6fc">PostgreSQL</text>
+  <text x="232" y="82" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">Prisma 7 · Double-Entry</text>
+  <text x="232" y="99" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">FOR UPDATE · Partial Idx</text>
+  <text x="442" y="34" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#d2a8ff">03 // ASYNC &amp; AUTH</text>
+  <text x="442" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f0f6fc">Redis &amp; BullMQ</text>
+  <text x="442" y="82" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">Lua Scripts · Rate Limit</text>
+  <text x="442" y="99" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">scrypt · JWT · HMAC</text>
+  <text x="652" y="34" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#ffa657">04 // OPS &amp; QA</text>
+  <text x="652" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f0f6fc">Docker &amp; CI</text>
+  <text x="652" y="82" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">Jest · Supertest E2E</text>
+  <text x="652" y="99" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8b949e">GitHub Actions · Neon</text>
+</svg>
