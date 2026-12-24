@@ -110,3 +110,36 @@ test('renderSectionHeading and renderPillButton produce deterministic escaped SV
   assert.ok(p1.startsWith('<svg '));
   assert.ok(p1.includes('mostafaaborizka1@gmail.com'));
 });
+
+test('renderAboutCard uses tspan so status and meta never overlap and renderProjectCard keeps title/pill spacing clear', () => {
+  const aboutSvg = renderAboutCard(config.about, null);
+  assert.ok(aboutSvg.includes('<tspan '));
+  assert.ok(!aboutSvg.includes('x="310"'));
+
+  const clinicSvg = renderProjectCard(config.projects[1]);
+  assert.ok(clinicSvg.includes('font-size="14.5"'));
+  assert.ok(clinicSvg.includes('width="80"'));
+});
+
+test('renderActivityCard handles singular 1 day, negative numbers, NaN, and XML special chars cleanly', () => {
+  const oneDay = renderActivityCard({
+    totalContributions: 1,
+    bestStreak: 1,
+    shippedLabel: '2 & Live',
+    weeks: [],
+    isLive: true,
+  });
+  assert.ok(oneDay.includes('1 day'));
+  assert.ok(!oneDay.includes('1 days'));
+  assert.ok(oneDay.includes('2 &amp; Live'));
+
+  const badNums = renderActivityCard({
+    totalContributions: Number.NaN,
+    bestStreak: -3,
+    shippedLabel: '2 Live',
+    weeks: [],
+    isLive: true,
+  });
+  assert.ok(!badNums.includes('NaN'));
+  assert.ok(!badNums.includes('-3'));
+});

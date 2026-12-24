@@ -4,8 +4,7 @@
   <text x="26" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#f0f6fc">Mostafa Aborizka</text>
   <text x="26" y="93" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#c9d1d9">Backend Engineer · Node.js, TypeScript, NestJS, Express, PostgreSQL &amp; Redis.</text>
   <text x="26" y="113" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#9da7b3">CS graduate (Mansoura University) building concurrency-safe APIs &amp; financial ledgers.</text>
-  <text x="26" y="142" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#58a6ff">● Open to Backend Engineering roles</text>
-  <text x="310" y="142" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#6e7681">·  Egypt (UTC+2)  ·  2 Live Deployed APIs</text>
+  <text x="26" y="142" font-family="'Courier New', Consolas, 'Liberation Mono', monospace" font-size="11.5"><tspan fill="#58a6ff">● Open to Backend Engineering roles</tspan><tspan fill="#6e7681">  ·  Egypt (UTC+2)  ·  2 Live Deployed APIs</tspan></text>
   <rect x="708" y="24" width="104" height="114" rx="4" fill="#1b2333" stroke="#e6edf3" stroke-width="2.5" />
   <defs>
     <clipPath id="avatarClip">

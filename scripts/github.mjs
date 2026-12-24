@@ -119,17 +119,26 @@ export async function fetchGitHubActivity({
   fallback,
   fetchFn = fetch,
 }) {
+  const warnings = [];
   const avatarDataUri = await fetchAvatarDataUri(username, fetchFn);
+  const avatarIsLive = avatarDataUri !== null;
+  if (!avatarIsLive) {
+    warnings.push(`Avatar fetch for "${username}" failed; using fallback silhouette.`);
+  }
+
   const baseFallback = {
     totalContributions: Number(fallback?.totalContributions ?? 0),
     bestStreak: Number(fallback?.bestStreak ?? 0),
     shippedLabel: String(fallback?.shippedLabel ?? '2 Live'),
     weeks: Array.isArray(fallback?.weeks) ? fallback.weeks : [],
     avatarDataUri,
+    avatarIsLive,
     isLive: false,
+    warnings,
   };
 
   if (!token) {
+    warnings.push('No GITHUB_TOKEN provided; using fallback contribution activity.');
     return baseFallback;
   }
 
@@ -149,12 +158,20 @@ export async function fetchGitHubActivity({
     });
 
     if (!res?.ok) {
+      warnings.push(`GitHub GraphQL returned HTTP ${res?.status ?? 'unknown'}; using fallback activity.`);
       return baseFallback;
     }
 
     const payload = await res.json();
+    if (Array.isArray(payload?.errors) && payload.errors.length > 0) {
+      const msg = payload.errors.map((e) => e?.message || 'GraphQL error').join('; ');
+      warnings.push(`GitHub GraphQL errors: ${msg}; using fallback activity.`);
+      return baseFallback;
+    }
+
     const calendar = payload?.data?.user?.contributionsCollection?.contributionCalendar;
     if (!calendar || !Array.isArray(calendar.weeks)) {
+      warnings.push('GitHub GraphQL response missing contributionCalendar; using fallback activity.');
       return baseFallback;
     }
 
@@ -168,9 +185,12 @@ export async function fetchGitHubActivity({
       shippedLabel: baseFallback.shippedLabel,
       weeks,
       avatarDataUri,
+      avatarIsLive,
       isLive: true,
+      warnings,
     };
-  } catch {
+  } catch (err) {
+    warnings.push(`GitHub GraphQL request failed (${err?.message || 'network error'}); using fallback activity.`);
     return baseFallback;
   }
 }

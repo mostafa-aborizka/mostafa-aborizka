@@ -85,7 +85,12 @@ export async function generateAll({
     writtenFiles.push(relPath);
   }
 
-  return { writtenFiles, isLive: activity.isLive };
+  return {
+    writtenFiles,
+    isLive: activity.isLive,
+    avatarIsLive: activity.avatarIsLive,
+    warnings: activity.warnings,
+  };
 }
 
 const isMain =
@@ -94,9 +99,12 @@ const isMain =
 
 if (isMain) {
   generateAll()
-    .then(({ writtenFiles, isLive }) => {
+    .then(({ writtenFiles, isLive, avatarIsLive, warnings }) => {
+      for (const warning of warnings) {
+        console.warn(`[warn] ${warning}`);
+      }
       console.log(
-        `Generated ${writtenFiles.length} files (mode: ${isLive ? 'live GitHub API' : 'fallback'}).`
+        `Generated ${writtenFiles.length} files (activity: ${isLive ? 'live GitHub API' : 'fallback'}, avatar: ${avatarIsLive ? 'live' : 'fallback'}).`
       );
     })
     .catch((err) => {

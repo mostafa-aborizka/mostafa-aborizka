@@ -177,3 +177,80 @@ test('fetchGitHubActivity falls back cleanly when token is missing, GraphQL fail
   assert.equal(httpErr.isLive, false);
   assert.equal(httpErr.totalContributions, 110);
 });
+
+test('normalizeCalendar slices when given more than 26 weeks', () => {
+  const weeks = Array.from({ length: 30 }, (_, idx) => ({
+    contributionDays: Array.from({ length: 7 }, () => ({
+      contributionCount: idx >= 29 ? 10 : 0,
+    })),
+  }));
+  const grid = normalizeCalendar(weeks, 26);
+  assert.equal(grid.length, 26);
+  assert.deepEqual(grid[0], [0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(grid[25], [4, 4, 4, 4, 4, 4, 4]);
+});
+
+test('fetchAvatarDataUri returns null for empty 0-byte image responses', async () => {
+  const emptyPngFetch = async () => ({
+    ok: true,
+    headers: new Headers({ 'content-type': 'image/png' }),
+    arrayBuffer: async () => new ArrayBuffer(0),
+  });
+  assert.equal(await fetchAvatarDataUri('mostafa-aborizka', emptyPngFetch), null);
+});
+
+test('fetchGitHubActivity rejects HTTP 200 GraphQL errors payload, HTTP 500, null user, and network throws with warnings', async () => {
+  const gqlErrorFetch = async (url) => {
+    if (String(url).includes('graphql')) {
+      return {
+        ok: true,
+        json: async () => ({
+          errors: [{ message: 'Resource not accessible by integration' }],
+          data: {
+            user: {
+              contributionsCollection: {
+                contributionCalendar: { totalContributions: 0, weeks: [] },
+              },
+            },
+          },
+        }),
+      };
+    }
+    return { ok: false, status: 404, headers: new Headers(), arrayBuffer: async () => new ArrayBuffer(0) };
+  };
+
+  const errRes = await fetchGitHubActivity({
+    username: 'mostafa-aborizka',
+    token: 'tok',
+    fallback: sampleFallback,
+    fetchFn: gqlErrorFetch,
+  });
+  assert.equal(errRes.isLive, false);
+  assert.equal(errRes.totalContributions, 110);
+  assert.ok(Array.isArray(errRes.warnings) && errRes.warnings.some((w) => w.includes('Resource not accessible')));
+
+  const throwRes = await fetchGitHubActivity({
+    username: 'mostafa-aborizka',
+    token: 'tok',
+    fallback: sampleFallback,
+    fetchFn: async () => {
+      throw new Error('ECONNRESET');
+    },
+  });
+  assert.equal(throwRes.isLive, false);
+  assert.ok(Array.isArray(throwRes.warnings) && throwRes.warnings.some((w) => w.includes('ECONNRESET')));
+
+  const nullUserRes = await fetchGitHubActivity({
+    username: 'mostafa-aborizka',
+    token: 'tok',
+    fallback: sampleFallback,
+    fetchFn: async (url) => {
+      if (String(url).includes('graphql')) {
+        return { ok: true, json: async () => ({ data: { user: null } }) };
+      }
+      return { ok: false, status: 500, headers: new Headers(), arrayBuffer: async () => new ArrayBuffer(0) };
+    },
+  });
+  assert.equal(nullUserRes.isLive, false);
+  assert.equal(nullUserRes.avatarIsLive, false);
+});

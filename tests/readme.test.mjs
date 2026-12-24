@@ -49,3 +49,15 @@ test('renderReadme excludes TaskManager and any GitHub-stripped style or script 
   assert.ok(!md.toLowerCase().includes('<style'));
   assert.ok(!md.toLowerCase().includes('<script'));
 });
+
+test('renderReadme escapes HTML special characters in config text and URLs', () => {
+  const dirtyConfig = structuredClone(config);
+  dirtyConfig.greeting = 'Hey <dev> & "friends"';
+  dirtyConfig.projects[0].title = 'Wallet & "Ledger"';
+  dirtyConfig.projects[0].repoUrl = 'https://example.com/?a=1&b=2';
+
+  const md = renderReadme(dirtyConfig);
+  assert.ok(md.includes('Hey &lt;dev&gt; &amp; &quot;friends&quot;'));
+  assert.ok(md.includes('alt="Wallet &amp; &quot;Ledger&quot;"'));
+  assert.ok(md.includes('href="https://example.com/?a=1&amp;b=2"'));
+});

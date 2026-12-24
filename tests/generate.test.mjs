@@ -68,3 +68,64 @@ test('generateAll writes all 12 SVGs and README.md deterministically with identi
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('generateAll is deterministic in live GraphQL + avatar mode and surfaces warnings', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'profile-gen-live-'));
+  try {
+    fs.copyFileSync(
+      new URL('../profile.config.json', import.meta.url),
+      path.join(tmpDir, 'profile.config.json')
+    );
+
+    const fakePng = new Uint8Array([137, 80, 78, 71]);
+    const liveFetch = async (url) => {
+      if (String(url).includes('graphql')) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              user: {
+                contributionsCollection: {
+                  contributionCalendar: {
+                    totalContributions: 180,
+                    weeks: [
+                      {
+                        contributionDays: [
+                          { contributionCount: 3 },
+                          { contributionCount: 5 },
+                          { contributionCount: 2 },
+                          { contributionCount: 0 },
+                          { contributionCount: 1 },
+                          { contributionCount: 0 },
+                          { contributionCount: 0 },
+                        ],
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        headers: new Headers({ 'content-type': 'image/png' }),
+        arrayBuffer: async () => fakePng.buffer,
+      };
+    };
+
+    const run1 = await generateAll({ rootDir: tmpDir, token: 'live-tok', fetchFn: liveFetch });
+    assert.equal(run1.isLive, true);
+    assert.equal(run1.avatarIsLive, true);
+    assert.deepEqual(run1.warnings, []);
+    const about1 = fs.readFileSync(path.join(tmpDir, 'assets/about.svg'), 'utf8');
+    const act1 = fs.readFileSync(path.join(tmpDir, 'assets/activity.svg'), 'utf8');
+
+    await generateAll({ rootDir: tmpDir, token: 'live-tok', fetchFn: liveFetch });
+    assert.equal(fs.readFileSync(path.join(tmpDir, 'assets/about.svg'), 'utf8'), about1);
+    assert.equal(fs.readFileSync(path.join(tmpDir, 'assets/activity.svg'), 'utf8'), act1);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
